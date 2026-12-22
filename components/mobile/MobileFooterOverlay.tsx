@@ -13,7 +13,7 @@ import {
   MOBILE_CHAT_TRIGGER_SIZE_PX,
   MOBILE_PAGE_HORIZONTAL_PADDING_PX,
   MOBILE_BOTTOM_NAV_ICON_SIZE_PX,
-  MOBILE_BOTTOM_NAV_ITEM_GAP_PX,
+  MOBILE_GAP_4_PX,
   MOBILE_BOTTOM_NAV_LABEL_LINE_HEIGHT_PX,
   MOBILE_BOTTOM_NAV_LABEL_TEXT_SIZE_PX,
   MOBILE_BOTTOM_NAV_LABEL_TEXT_WEIGHT,
@@ -177,7 +177,7 @@ export default function MobileFooterOverlay({ content }: MobileFooterOverlayProp
               flexDirection: "column",
               alignItems: "center",
               justifyContent: "center",
-              gap: MOBILE_BOTTOM_NAV_ITEM_GAP_PX,
+              gap: MOBILE_GAP_4_PX,
               color: isActive ? "var(--color-primary)" : "var(--color-muted)",
             };
             const itemContent = (

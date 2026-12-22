@@ -26,6 +26,6 @@
   }
 
   .sectionStack {
-    gap: var(--desktop-gap-40);
+    gap: var(--desktop-section-gap);
   }
 }

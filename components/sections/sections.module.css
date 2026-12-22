@@ -53,7 +53,13 @@
   width: 100%;
   max-width: var(--mobile-hero-content-width);
   flex-direction: column;
-  gap: var(--mobile-hero-text-column-gap);
+  gap: var(--mobile-section-heading-content-gap);
+}
+
+.aboutParagraphs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mobile-about-paragraph-gap);
 }
 
 .heroHeading,
@@ -73,7 +79,7 @@
 .sectionHeading::after {
   position: absolute;
   top: calc(100% + var(--mobile-section-heading-underline-offset-top));
-  left: 4px;
+  left: var(--mobile-gap-4);
   width: var(--mobile-section-heading-underline-width);
   height: var(--mobile-section-heading-underline-height);
   border-radius: var(--mobile-section-heading-underline-radius);
@@ -138,7 +144,7 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  gap: var(--mobile-gap-24);
+  gap: var(--mobile-section-heading-content-gap);
   padding-top: var(--mobile-standard-section-padding-top);
   padding-bottom: var(--mobile-standard-section-padding-bottom);
 }
@@ -146,7 +152,7 @@
 .achievementsGrid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--mobile-gap-16);
+  gap: var(--mobile-card-grid-gap);
 }
 
 .achievementCard {
@@ -166,7 +172,7 @@
 }
 
 .achievementHeadline {
-  margin-bottom: var(--mobile-gap-16);
+  margin-bottom: var(--mobile-card-title-gap);
   color: var(--color-primary);
   font-size: var(--mobile-title-text-size);
   font-weight: var(--mobile-title-text-weight);
@@ -175,15 +181,15 @@
 
 .achievementMetric {
   font-size: var(--mobile-achievements-metric-text-size);
-  font-weight: var(--mobile-achievements-metric-text-weight);
+  font-weight: var(--mobile-section-heading-text-weight);
   line-height: var(--mobile-section-heading-line-height);
 }
 
 .achievementTitle {
   margin-bottom: var(--mobile-gap-8);
   color: var(--color-primary);
-  font-size: var(--mobile-achievements-title-text-size);
-  font-weight: var(--mobile-achievements-title-text-weight);
+  font-size: var(--mobile-body-text-size);
+  font-weight: var(--mobile-label-text-weight);
   line-height: var(--mobile-text-line-height-tight);
 }
 
@@ -207,7 +213,7 @@
 .skillsGrid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--mobile-gap-16);
+  gap: var(--mobile-card-grid-gap);
 }
 
 .skillsCard {
@@ -220,7 +226,7 @@
 }
 
 .skillsCardTitle {
-  margin: 0 0 var(--mobile-skills-card-title-margin-bottom);
+  margin: 0 0 var(--mobile-card-title-gap);
   color: var(--color-primary);
   font-size: var(--mobile-title-text-size);
   font-weight: var(--mobile-title-text-weight);
@@ -260,7 +266,7 @@
   display: flex;
   width: 100%;
   flex-direction: column;
-  gap: var(--mobile-gap-24);
+  gap: var(--mobile-section-heading-content-gap);
 }
 
 .resumeHeadingRow {
@@ -301,7 +307,7 @@
 .mobileResumeList {
   display: flex;
   flex-direction: column;
-  gap: var(--mobile-gap-32);
+  gap: var(--mobile-resume-entries-gap);
   padding-left: var(--mobile-resume-list-padding-left);
 }
 
@@ -320,7 +326,7 @@
 .mobileResumeTimelineGroup {
   display: flex;
   flex-direction: column;
-  gap: var(--mobile-gap-32);
+  gap: var(--mobile-resume-entries-gap);
 }
 
 .mobileResumeTimelineLine {
@@ -405,7 +411,7 @@
 .educationSubsections {
   display: flex;
   flex-direction: column;
-  gap: var(--mobile-gap-24);
+  gap: var(--mobile-education-subsection-gap);
 }
 
 .educationSubsection {
@@ -569,12 +575,12 @@
 
   .aboutTextColumn {
     max-width: var(--desktop-hero-content-width);
-    gap: var(--desktop-gap-24);
+    gap: var(--desktop-section-heading-content-gap);
     transform: translateX(var(--desktop-about-text-offset-x));
   }
 
-  .aboutTextColumn > .heroHeading {
-    margin-bottom: var(--desktop-gap-4);
+  .aboutParagraphs {
+    gap: var(--desktop-about-paragraph-gap);
   }
 
   .heroHeading,
@@ -626,15 +632,15 @@
     align-self: center;
     width: 100%;
     max-width: var(--desktop-standard-section-width);
-    gap: var(--desktop-gap-28);
+    gap: var(--desktop-section-heading-content-gap);
     padding-top: var(--desktop-standard-section-padding-top);
     padding-bottom: var(--desktop-standard-section-padding-bottom);
   }
 
   .achievementsGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--desktop-gap-24);
-    row-gap: var(--desktop-gap-24);
+    column-gap: var(--desktop-card-grid-gap);
+    row-gap: var(--desktop-card-grid-gap);
   }
 
   .achievementCard {
@@ -643,7 +649,7 @@
   }
 
   .achievementHeadline {
-    margin-bottom: var(--desktop-gap-16);
+    margin-bottom: var(--desktop-card-title-gap);
     font-size: var(--desktop-title-text-size);
     font-weight: var(--desktop-title-text-weight);
     line-height: var(--desktop-text-line-height-tight);
@@ -651,14 +657,14 @@
 
   .achievementMetric {
     font-size: var(--desktop-achievements-metric-text-size);
-    font-weight: var(--desktop-achievements-metric-text-weight);
+    font-weight: var(--desktop-section-heading-text-weight);
     line-height: var(--desktop-section-heading-line-height);
   }
 
   .achievementTitle {
     margin-bottom: var(--desktop-gap-8);
-    font-size: var(--desktop-achievements-title-text-size);
-    font-weight: var(--desktop-achievements-title-text-weight);
+    font-size: var(--desktop-body-text-size);
+    font-weight: var(--desktop-link-text-weight);
     line-height: var(--desktop-text-line-height-tight);
   }
 
@@ -678,8 +684,8 @@
 
   .skillsGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--desktop-gap-24);
-    row-gap: var(--desktop-gap-24);
+    column-gap: var(--desktop-card-grid-gap);
+    row-gap: var(--desktop-card-grid-gap);
   }
 
   .skillsCard {
@@ -688,7 +694,7 @@
   }
 
   .skillsCardTitle {
-    margin-bottom: var(--desktop-skills-card-title-margin-bottom);
+    margin-bottom: var(--desktop-card-title-gap);
     font-size: var(--desktop-title-text-size);
     font-weight: var(--desktop-title-text-weight);
     line-height: var(--desktop-text-line-height-tight);
@@ -714,7 +720,7 @@
   .resumeContent {
     width: 100%;
     max-width: none;
-    gap: var(--desktop-gap-28);
+    gap: var(--desktop-section-heading-content-gap);
     margin-right: 0;
     margin-left: 0;
   }
@@ -842,7 +848,7 @@
   }
 
   .educationSubsections {
-    gap: var(--desktop-gap-20);
+    gap: var(--desktop-education-subsection-gap);
   }
 
   .educationSubsection {
@@ -865,7 +871,7 @@
   }
 
   .educationEntryMeta {
-    gap: var(--desktop-gap-2);
+    gap: var(--desktop-education-meta-gap);
   }
 
   .educationTitle {
@@ -883,7 +889,7 @@
   }
 
   .educationAdditionalEntry {
-    padding-left: var(--desktop-gap-24);
+    padding-left: var(--desktop-education-bullet-indent);
   }
 
   .educationAdditionalEntry .educationTitle::before {

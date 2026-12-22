@@ -33,12 +33,13 @@ export default function AboutSection({ content }: AboutSectionProps) {
             {content.about.heading}
           </h1>
 
-          {content.about.paragraphs.map((paragraph) => (
-            <p key={paragraph} className={styles.bodyText}>
-              {paragraph}
-            </p>
-          ))}
-
+          <div className={styles.aboutParagraphs}>
+            {content.about.paragraphs.map((paragraph) => (
+              <p key={paragraph} className={styles.bodyText}>
+                {paragraph}
+              </p>
+            ))}
+          </div>
         </div>
       </div>
     </section>
