@@ -164,7 +164,6 @@ export const swedishContent = {
           {
             role: "Business Development Manager",
             company: "GlobalConnect AB",
-            companyNote: "Tidigare IP-Only Networks AB",
             location: "Stockholm",
             start: "201903",
             end: "202305",
@@ -365,13 +364,15 @@ groups: [
   },
   education: {
     heading: "Utbildning",
+    subsections: [
+      { id: "academic", heading: "Akademisk bakgrund" },
+      { id: "additional", heading: "Övriga meriter" },
+    ],
     entries: [
       {
+        category: "academic",
         title: "Företagsekonomi, magisternivå",
         institution: "Stockholms universitet, Stockholm",
-        period: "2000–2007",
-        startDate: "2000",
-        endDate: "2007",
         theses: [
           {
             label: "Kandidatuppsats:",
@@ -385,18 +386,19 @@ groups: [
         ],
       },
       {
+        category: "additional",
         title: "Rules and Regulations på First North",
         institution: "Redeye AB, Stockholm",
-        period: "2024",
-        startDate: "2024",
-        endDate: "2024",
       },
       {
+        category: "additional",
+        title: "Personlig tränare",
+        institution: "DS Personal Training School, Stockholm",
+      },
+      {
+        category: "additional",
         title: "Värnpliktig fallskärmsjägare",
         institution: "Fallskärmsjägarskolan, Karlsborg",
-        period: "1997–1998",
-        startDate: "1997",
-        endDate: "1998",
       },
     ],
   },

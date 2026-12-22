@@ -2,8 +2,17 @@
 
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { Envelope, LinkedIn, Telephone } from "@/components/icons";
 import {
+  DESKTOP_CONTACT_DROPDOWN_TEXT_SIZE_PX,
+  DESKTOP_CONTACT_DROPDOWN_TEXT_WEIGHT,
+  DESKTOP_CONTACT_DROPDOWN_ICON_SIZE_PX,
+  DESKTOP_CONTACT_DROPDOWN_RADIUS_PX,
+  DESKTOP_GAP_8_PX,
+  DESKTOP_GAP_12_PX,
+  DESKTOP_GAP_16_PX,
+  DESKTOP_TEXT_LINE_HEIGHT_STANDARD,
   DESKTOP_HEADER_BRAND_STACK_GAP_PX,
   DESKTOP_HEADER_HEIGHT_PX,
   DESKTOP_HEADER_LANGUAGE_FLAG_BORDER_WIDTH_PX,
@@ -37,10 +46,13 @@ import {
 } from "@/lib/config/desktop";
 import { DESKTOP_NAVIGATION_TARGET_IDS } from "@/lib/content/navigation";
 import { LANGUAGE_OPTIONS } from "@/lib/data/languages";
-import type {
-  NavigationTargetId,
-  SiteContent,
-  SiteLanguage,
+import {
+  CONTACT_LINKEDIN_HREF,
+  CONTACT_MAILTO_HREF,
+  CONTACT_PHONE_HREF,
+  type NavigationTargetId,
+  type SiteContent,
+  type SiteLanguage,
 } from "@/lib/content/profile";
 import styles from "./DesktopHeader.module.css";
 
@@ -53,6 +65,13 @@ type DesktopHeaderProps = {
 };
 
 const SCROLL_ACTIVATION_TOLERANCE_PX = 1;
+
+const contactDropdownLinkStyle: CSSProperties = {
+  gap: DESKTOP_GAP_12_PX,
+  fontSize: DESKTOP_CONTACT_DROPDOWN_TEXT_SIZE_PX,
+  fontWeight: DESKTOP_CONTACT_DROPDOWN_TEXT_WEIGHT,
+  lineHeight: DESKTOP_TEXT_LINE_HEIGHT_STANDARD,
+};
 
 const navUnderlineVariables: HeaderVariables = {
   "--desktop-header-nav-underline-width": `${DESKTOP_HEADER_NAV_UNDERLINE_WIDTH_PX}px`,
@@ -116,6 +135,9 @@ export default function DesktopHeader({
   onToggleLanguage,
 }: DesktopHeaderProps) {
   const [activeTargetId, setActiveTargetId] = useState<NavigationTargetId>("about");
+  const [isContactOpen, setIsContactOpen] = useState(false);
+  const contactMenuRef = useRef<HTMLDivElement>(null);
+  const contactButtonRef = useRef<HTMLButtonElement>(null);
   const englishLanguageOption =
     LANGUAGE_OPTIONS.find((option) => option.value === "English") ?? null;
   const swedishLanguageOption =
@@ -134,6 +156,33 @@ export default function DesktopHeader({
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
+
+  useEffect(() => {
+    if (!isContactOpen) {
+      return;
+    }
+
+    function handleOutsidePointerDown(event: PointerEvent) {
+      if (!contactMenuRef.current?.contains(event.target as Node)) {
+        setIsContactOpen(false);
+      }
+    }
+
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setIsContactOpen(false);
+        contactButtonRef.current?.focus();
+      }
+    }
+
+    document.addEventListener("pointerdown", handleOutsidePointerDown);
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.removeEventListener("pointerdown", handleOutsidePointerDown);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [isContactOpen]);
 
   return (
     <header
@@ -207,11 +256,19 @@ export default function DesktopHeader({
           }}
         >
           {content.navigation.desktopItems.map((item) => {
-            const isActive = activeTargetId === item.targetId;
+            const isActive = item.targetId === "contact"
+              ? isContactOpen
+              : !isContactOpen && activeTargetId === item.targetId;
 
             return (
               <div
                 key={item.targetId}
+                ref={item.targetId === "contact" ? contactMenuRef : undefined}
+                onBlur={item.targetId === "contact" ? (event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) {
+                    setIsContactOpen(false);
+                  }
+                } : undefined}
                 style={{
                   position: "relative",
                   display: "inline-flex",
@@ -314,11 +371,20 @@ export default function DesktopHeader({
 
                 <button
                   type="button"
+                  ref={item.targetId === "contact" ? contactButtonRef : undefined}
                   onClick={() => {
+                    if (item.targetId === "contact") {
+                      setIsContactOpen((isOpen) => !isOpen);
+                      return;
+                    }
+
+                    setIsContactOpen(false);
                     setActiveTargetId(item.targetId);
                     scrollToSection(item.targetId);
                   }}
-                  aria-current={isActive ? "page" : undefined}
+                  aria-current={item.targetId !== "contact" && isActive ? "page" : undefined}
+                  aria-expanded={item.targetId === "contact" ? isContactOpen : undefined}
+                  aria-controls={item.targetId === "contact" ? "desktop-contact-dropdown" : undefined}
                   className={`${styles.navButton} ${isActive ? styles.navButtonActive : ""}`}
                   style={{
                     color: "var(--color-primary)",
@@ -329,6 +395,51 @@ export default function DesktopHeader({
                 >
                   {item.label}
                 </button>
+
+                {item.targetId === "contact" && isContactOpen ? (
+                  <div
+                    id="desktop-contact-dropdown"
+                    role="region"
+                    aria-label={content.contact.heading}
+                    className={styles.contactDropdown}
+                    style={{
+                      top: `calc(100% + ${DESKTOP_GAP_16_PX}px)`,
+                      gap: DESKTOP_GAP_8_PX,
+                      padding: DESKTOP_GAP_12_PX,
+                      borderRadius: DESKTOP_CONTACT_DROPDOWN_RADIUS_PX,
+                    }}
+                  >
+                    <a
+                      href={CONTACT_MAILTO_HREF}
+                      onClick={() => setIsContactOpen(false)}
+                      className={styles.contactDropdownLink}
+                      style={contactDropdownLinkStyle}
+                    >
+                      <Envelope size={DESKTOP_CONTACT_DROPDOWN_ICON_SIZE_PX} />
+                      <span>{content.contact.emailDisplay}</span>
+                    </a>
+                    <a
+                      href={CONTACT_PHONE_HREF}
+                      onClick={() => setIsContactOpen(false)}
+                      className={styles.contactDropdownLink}
+                      style={contactDropdownLinkStyle}
+                    >
+                      <Telephone size={DESKTOP_CONTACT_DROPDOWN_ICON_SIZE_PX} />
+                      <span>{content.contact.phoneDisplay}</span>
+                    </a>
+                    <a
+                      href={CONTACT_LINKEDIN_HREF}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={() => setIsContactOpen(false)}
+                      className={styles.contactDropdownLink}
+                      style={contactDropdownLinkStyle}
+                    >
+                      <LinkedIn size={DESKTOP_CONTACT_DROPDOWN_ICON_SIZE_PX} />
+                      <span>{content.contact.linkedInDisplay}</span>
+                    </a>
+                  </div>
+                ) : null}
               </div>
             );
           })}

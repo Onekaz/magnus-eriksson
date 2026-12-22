@@ -164,7 +164,6 @@ export const englishContent = {
           {
             role: "Business Development Manager",
             company: "GlobalConnect AB",
-            companyNote: "Formerly IP-Only Networks AB",
             location: "Stockholm",
             start: "201903",
             end: "202305",
@@ -365,13 +364,15 @@ groups: [
   },
   education: {
     heading: "Education",
+    subsections: [
+      { id: "academic", heading: "Academic Background" },
+      { id: "additional", heading: "Additional Qualifications" },
+    ],
     entries: [
       {
+        category: "academic",
         title: "Business Administration, Master’s level",
         institution: "Stockholm University, Stockholm",
-        period: "2000–2007",
-        startDate: "2000",
-        endDate: "2007",
         theses: [
           {
             label: "Bachelor’s Thesis:",
@@ -385,18 +386,19 @@ groups: [
         ],
       },
       {
+        category: "additional",
         title: "Rules and Regulations at First North",
         institution: "Redeye AB, Stockholm",
-        period: "2024",
-        startDate: "2024",
-        endDate: "2024",
       },
       {
+        category: "additional",
+        title: "Personal Trainer",
+        institution: "DS Personal Training School, Stockholm",
+      },
+      {
+        category: "additional",
         title: "Conscript Parachute Ranger",
         institution: "Swedish Parachute Ranger School, Karlsborg",
-        period: "1997–1998",
-        startDate: "1997",
-        endDate: "1998",
       },
     ],
   },

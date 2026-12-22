@@ -72,9 +72,13 @@ export function buildSiteChatKnowledge(
     {
       id: "site-education-overview",
       answer: content.education.entries
-        .map((entry) => `${entry.title} — ${entry.institution} (${entry.period})`)
+        .map((entry) => `${entry.title} — ${entry.institution}`)
         .join(". "),
-      terms: [content.education.heading, ...aliases.education],
+      terms: [
+        content.education.heading,
+        ...aliases.education,
+        ...content.education.subsections.map((subsection) => subsection.heading),
+      ],
       priority: 3,
     },
     {
@@ -113,13 +117,12 @@ export function buildSiteChatKnowledge(
     items.push({
       id: `site-education-entry-${index}`,
       answer: [
-        `${entry.title} — ${entry.institution} (${entry.period})`,
+        `${entry.title} — ${entry.institution}`,
         ...(entry.theses?.map((thesis) => `${thesis.label} ${thesis.title}`) ?? []),
       ].join(". "),
       terms: [
         entry.title,
         entry.institution,
-        entry.period,
         ...(entry.theses?.flatMap((thesis) => [thesis.label, thesis.title]) ?? []),
       ],
       priority: 6,

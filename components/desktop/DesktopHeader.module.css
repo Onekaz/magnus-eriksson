@@ -32,3 +32,31 @@
   opacity: 1;
   transform: translateX(-50%) scaleX(1);
 }
+
+.contactDropdown {
+  position: absolute;
+  right: 0;
+  display: flex;
+  width: max-content;
+  flex-direction: column;
+  border: 1px solid var(--color-border);
+  background: var(--color-canvas);
+  color: var(--color-primary);
+  box-shadow: 0 8px 24px rgba(31, 27, 42, 0.12);
+}
+
+.contactDropdownLink {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.contactDropdownLink svg {
+  flex-shrink: 0;
+}
+
+.contactDropdownLink:hover span,
+.contactDropdownLink:focus-visible span {
+  text-decoration: underline;
+}

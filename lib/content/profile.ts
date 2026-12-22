@@ -12,7 +12,6 @@ export type MobileNavigationIcon = "profile" | "achievements" | "list" | "lightb
 export type ResumeEntry = {
   role: string;
   company: string;
-  companyNote?: string;
   location: string;
   start: string;
   end: string;
@@ -41,12 +40,12 @@ export type EducationThesis = {
   href?: string;
 };
 
+export type EducationCategory = "academic" | "additional";
+
 export type EducationEntry = {
+  category: EducationCategory;
   title: string;
   institution: string;
-  period: string;
-  startDate?: string;
-  endDate?: string;
   theses?: readonly EducationThesis[];
 };
 
@@ -105,6 +104,10 @@ export type SiteContent = {
   };
   education: {
     heading: string;
+    subsections: readonly {
+      id: EducationCategory;
+      heading: string;
+    }[];
     entries: readonly EducationEntry[];
   };
   contact: {

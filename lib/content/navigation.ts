@@ -8,7 +8,6 @@ export const DESKTOP_NAVIGATION_TARGET_IDS: readonly NavigationTargetId[] = [
   "resume",
   "skills",
   "education",
-  "contact",
 ];
 
 export const MOBILE_NAVIGATION_TARGET_IDS = [

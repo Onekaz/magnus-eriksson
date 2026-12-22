@@ -9,7 +9,6 @@ import MobileTopOverlay from "@/components/mobile/MobileTopOverlay";
 import ProfileChat from "@/components/chat/ProfileChat";
 import AboutSection from "@/components/sections/AboutSection";
 import AchievementsSection from "@/components/sections/AchievementsSection";
-import ContactSection from "@/components/sections/ContactSection";
 import EducationSection from "@/components/sections/EducationSection";
 import ResumeSection from "@/components/sections/ResumeSection";
 import SkillsSection from "@/components/sections/SkillsSection";
@@ -54,7 +53,6 @@ export default function Home() {
             <ResumeSection content={content} />
             <SkillsSection content={content} />
             <EducationSection content={content} />
-            <ContactSection content={content} />
           </div>
         </div>
       </main>
