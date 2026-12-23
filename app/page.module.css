@@ -16,7 +16,7 @@
 .sectionStack {
   display: flex;
   flex-direction: column;
-  gap: var(--mobile-gap-16);
+  gap: var(--mobile-section-gap);
 }
 
 @media (min-width: 768px) {

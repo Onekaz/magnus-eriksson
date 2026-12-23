@@ -42,7 +42,7 @@
   border: 1px solid var(--color-border);
   background: var(--color-canvas);
   color: var(--color-primary);
-  box-shadow: 0 8px 24px rgba(31, 27, 42, 0.12);
+  box-shadow: 0 8px 24px rgb(var(--color-shadow) / 12%);
 }
 
 .contactDropdownLink {

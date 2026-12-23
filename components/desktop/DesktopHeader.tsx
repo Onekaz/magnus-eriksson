@@ -4,6 +4,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Envelope, LinkedIn, Telephone } from "@/components/icons";
+import ThemeSwitch from "@/components/theme/ThemeSwitch";
 import {
   DESKTOP_CONTACT_DROPDOWN_TEXT_SIZE_PX,
   DESKTOP_CONTACT_DROPDOWN_TEXT_WEIGHT,
@@ -19,6 +20,7 @@ import {
   DESKTOP_HEADER_LANGUAGE_FLAG_HEIGHT_PX,
   DESKTOP_HEADER_LANGUAGE_FLAG_INACTIVE_OPACITY,
   DESKTOP_HEADER_LANGUAGE_FLAGS_GAP_PX,
+  DESKTOP_HEADER_THEME_LANGUAGE_GAP_PX,
   DESKTOP_HEADER_LANGUAGE_FLAG_OFFSET_X_PX,
   DESKTOP_HEADER_LANGUAGE_FLAG_OFFSET_Y_PX,
   DESKTOP_HEADER_NAV_GAP_PX,
@@ -216,7 +218,7 @@ export default function DesktopHeader({
             flexDirection: "column",
             alignItems: "flex-start",
             gap: DESKTOP_HEADER_BRAND_STACK_GAP_PX,
-            color: "var(--color-primary)",
+            color: "var(--color-header-text)",
           }}
         >
           <span
@@ -287,6 +289,16 @@ export default function DesktopHeader({
                       transform: `translate(${DESKTOP_HEADER_LANGUAGE_FLAG_OFFSET_X_PX}px, ${DESKTOP_HEADER_LANGUAGE_FLAG_OFFSET_Y_PX}px)`,
                     }}
                   >
+                    <span
+                      style={{
+                        position: "absolute",
+                        top: "50%",
+                        right: `calc(100% + ${DESKTOP_HEADER_THEME_LANGUAGE_GAP_PX}px)`,
+                        transform: "translateY(-50%)",
+                      }}
+                    >
+                      <ThemeSwitch variant="desktop" language={language} />
+                    </span>
                     {swedishLanguageOption?.flagUrl ? (
                       <button
                         type="button"
@@ -387,7 +399,7 @@ export default function DesktopHeader({
                   aria-controls={item.targetId === "contact" ? "desktop-contact-dropdown" : undefined}
                   className={`${styles.navButton} ${isActive ? styles.navButtonActive : ""}`}
                   style={{
-                    color: "var(--color-primary)",
+                    color: "var(--color-header-text)",
                     fontSize: DESKTOP_HEADER_NAV_TEXT_SIZE_PX,
                     fontWeight: DESKTOP_HEADER_NAV_TEXT_WEIGHT,
                     lineHeight: 1,

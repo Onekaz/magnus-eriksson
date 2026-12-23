@@ -147,7 +147,7 @@ export default function MobileContactBottomSheet({
           borderTopLeftRadius: `${mobileConfig.MOBILE_BOTTOM_SHEET_RADIUS_PX}px`,
           borderTopRightRadius: `${mobileConfig.MOBILE_BOTTOM_SHEET_RADIUS_PX}px`,
           backgroundColor: "var(--color-canvas)",
-          boxShadow: "0 -12px 32px rgba(31, 27, 42, 0.12)",
+          boxShadow: "0 -12px 32px rgb(var(--color-shadow) / 12%)",
           overflow: "hidden",
           transform: `translateY(${dragOffsetY}px)`,
           transition: isDragging

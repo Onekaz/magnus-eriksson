@@ -8,6 +8,7 @@ import {
   MOBILE_TOP_OVERLAY_HORIZONTAL_PADDING_PX,
   MOBILE_TOP_OVERLAY_LANGUAGE_FLAG_BORDER_WIDTH_PX,
   MOBILE_TOP_OVERLAY_LANGUAGE_FLAG_HEIGHT_PX,
+  MOBILE_TOP_OVERLAY_THEME_LANGUAGE_GAP_PX,
   MOBILE_TOP_OVERLAY_LANGUAGE_FLAG_OFFSET_X_PX,
   MOBILE_TOP_OVERLAY_LANGUAGE_FLAG_OFFSET_Y_PX,
   MOBILE_TOP_OVERLAY_SUBTITLE_LINE_HEIGHT,
@@ -19,6 +20,7 @@ import {
 } from "@/lib/config/mobile";
 import type { SiteContent, SiteLanguage } from "@/lib/content/profile";
 import useMobileOverlayVisibility from "@/components/mobile/useMobileOverlayVisibility";
+import ThemeSwitch from "@/components/theme/ThemeSwitch";
 import { LANGUAGE_OPTIONS } from "@/lib/data/languages";
 
 type MobileTopOverlayProps = {
@@ -72,7 +74,7 @@ export default function MobileTopOverlay({
             flexDirection: "column",
             alignItems: "flex-start",
             gap: MOBILE_TOP_OVERLAY_BRAND_STACK_GAP_PX,
-            color: "var(--color-primary)",
+            color: "var(--color-header-text)",
             textAlign: "left",
           }}
         >
@@ -100,40 +102,57 @@ export default function MobileTopOverlay({
           </span>
         </div>
 
-        <button
-          type="button"
-          onClick={onToggleLanguage}
-          aria-label={content.header.languageButtonAriaLabel}
+        <div
           style={{
             position: "absolute",
             top: 0,
             right: MOBILE_TOP_OVERLAY_HORIZONTAL_PADDING_PX,
             display: "inline-flex",
             alignItems: "center",
-            justifyContent: "center",
-            border: "none",
-            background: "transparent",
-            padding: 0,
             transform: `translate(${MOBILE_TOP_OVERLAY_LANGUAGE_FLAG_OFFSET_X_PX}px, ${MOBILE_TOP_OVERLAY_LANGUAGE_FLAG_OFFSET_Y_PX}px)`,
           }}
         >
-          {activeLanguageOption?.flagUrl ? (
-            <img
-              src={activeLanguageOption.flagUrl}
-              alt={content.header.languageLabel}
-              style={{
-                width: MOBILE_TOP_OVERLAY_LANGUAGE_FLAG_HEIGHT_PX * (8.25 / 5),
-                height: MOBILE_TOP_OVERLAY_LANGUAGE_FLAG_HEIGHT_PX,
-                maxWidth: "none",
-                objectFit: "cover",
-                display: "block",
-                flexShrink: 0,
-                boxSizing: "content-box",
-                border: `${MOBILE_TOP_OVERLAY_LANGUAGE_FLAG_BORDER_WIDTH_PX}px solid var(--color-border)`,
-              }}
-            />
-          ) : null}
-        </button>
+          <span
+            style={{
+              position: "absolute",
+              top: "50%",
+              right: `calc(100% + ${MOBILE_TOP_OVERLAY_THEME_LANGUAGE_GAP_PX}px)`,
+              transform: "translateY(-50%)",
+            }}
+          >
+            <ThemeSwitch variant="mobile" language={language} />
+          </span>
+          <button
+            type="button"
+            onClick={onToggleLanguage}
+            aria-label={content.header.languageButtonAriaLabel}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              border: "none",
+              background: "transparent",
+              padding: 0,
+            }}
+          >
+            {activeLanguageOption?.flagUrl ? (
+              <img
+                src={activeLanguageOption.flagUrl}
+                alt={content.header.languageLabel}
+                style={{
+                  width: MOBILE_TOP_OVERLAY_LANGUAGE_FLAG_HEIGHT_PX * (8.25 / 5),
+                  height: MOBILE_TOP_OVERLAY_LANGUAGE_FLAG_HEIGHT_PX,
+                  maxWidth: "none",
+                  objectFit: "cover",
+                  display: "block",
+                  flexShrink: 0,
+                  boxSizing: "content-box",
+                  border: `${MOBILE_TOP_OVERLAY_LANGUAGE_FLAG_BORDER_WIDTH_PX}px solid var(--color-border)`,
+                }}
+              />
+            ) : null}
+          </button>
+        </div>
       </div>
     </header>
   );

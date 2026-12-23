@@ -8,17 +8,21 @@ import chatStyles from "@/components/chat/chat.module.css";
 import MobileContactBottomSheet from "@/components/mobile/bottom-sheet/MobileContactBottomSheet";
 import {
   MOBILE_BOTTOM_NAV_HEIGHT_PX,
+  MOBILE_BOTTOM_NAV_BORDER_WIDTH_PX,
   MOBILE_CHAT_TRIGGER_BOTTOM_GAP_PX,
   MOBILE_CHAT_TRIGGER_ICON_SIZE_PX,
   MOBILE_CHAT_TRIGGER_SIZE_PX,
   MOBILE_PAGE_HORIZONTAL_PADDING_PX,
   MOBILE_BOTTOM_NAV_ICON_SIZE_PX,
-  MOBILE_GAP_4_PX,
+  MOBILE_BOTTOM_NAV_ICON_LABEL_GAP_PX,
+  MOBILE_BOTTOM_NAV_CONTENT_TOP_PX,
   MOBILE_BOTTOM_NAV_LABEL_LINE_HEIGHT_PX,
   MOBILE_BOTTOM_NAV_LABEL_TEXT_SIZE_PX,
   MOBILE_BOTTOM_NAV_LABEL_TEXT_WEIGHT,
   MOBILE_BOTTOM_NAV_OVERLINE_HEIGHT_PX,
+  MOBILE_BOTTOM_NAV_OVERLINE_RADIUS_PX,
   MOBILE_BOTTOM_NAV_OVERLINE_WIDTH_PX,
+  MOBILE_BOTTOM_NAV_OVERLINE_OFFSET_Y_PX,
   MOBILE_BOTTOM_NAV_PADDING_BOTTOM_PX,
   MOBILE_BOTTOM_NAV_PADDING_TOP_PX,
   MOBILE_BOTTOM_NAV_SIDE_PADDING_PX,
@@ -147,6 +151,9 @@ export default function MobileFooterOverlay({ content }: MobileFooterOverlayProp
           left: 0,
           zIndex: 50,
           width: "100%",
+          height: MOBILE_BOTTOM_NAV_HEIGHT_PX,
+          boxSizing: "border-box",
+          borderTop: `${MOBILE_BOTTOM_NAV_BORDER_WIDTH_PX}px solid var(--color-border)`,
           backgroundColor: "var(--color-canvas)",
           backdropFilter: "blur(8px)",
           opacity: isHidden ? 0 : 1,
@@ -159,7 +166,8 @@ export default function MobileFooterOverlay({ content }: MobileFooterOverlayProp
           aria-label={content.navigation.mobileAriaLabel}
           style={{
             display: "flex",
-            height: MOBILE_BOTTOM_NAV_HEIGHT_PX,
+            height: "100%",
+            boxSizing: "border-box",
             alignItems: "stretch",
             justifyContent: "space-between",
             paddingTop: MOBILE_BOTTOM_NAV_PADDING_TOP_PX,
@@ -172,37 +180,62 @@ export default function MobileFooterOverlay({ content }: MobileFooterOverlayProp
             const isActive = activeTargetId === item.targetId;
             const Icon = iconComponents[item.icon];
             const itemStyle: CSSProperties = {
-              display: "flex",
+              position: "relative",
+              display: "block",
               flex: 1,
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: MOBILE_GAP_4_PX,
-              color: isActive ? "var(--color-primary)" : "var(--color-muted)",
+              minWidth: 0,
+              height: "100%",
+              padding: 0,
+              margin: 0,
+              border: "none",
+              backgroundColor: "transparent",
+              color: isActive ? "var(--color-header-text)" : "var(--color-muted)",
             };
             const itemContent = (
               <>
-                <span
-                  aria-hidden="true"
-                  style={{
-                    width: MOBILE_BOTTOM_NAV_OVERLINE_WIDTH_PX,
-                    height: MOBILE_BOTTOM_NAV_OVERLINE_HEIGHT_PX,
-                    borderRadius: 9999,
-                    backgroundColor: isActive ? "var(--color-primary)" : "transparent",
-                  }}
-                />
+                {isActive ? (
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      position: "absolute",
+                      top: MOBILE_BOTTOM_NAV_OVERLINE_OFFSET_Y_PX,
+                      left: "50%",
+                      width: MOBILE_BOTTOM_NAV_OVERLINE_WIDTH_PX,
+                      height: MOBILE_BOTTOM_NAV_OVERLINE_HEIGHT_PX,
+                      borderRadius: MOBILE_BOTTOM_NAV_OVERLINE_RADIUS_PX,
+                      backgroundColor: "var(--color-primary)",
+                      transform: "translateX(-50%)",
+                      pointerEvents: "none",
+                    }}
+                  />
+                ) : null}
 
-                <Icon size={MOBILE_BOTTOM_NAV_ICON_SIZE_PX} />
-
                 <span
                   style={{
-                    fontSize: MOBILE_BOTTOM_NAV_LABEL_TEXT_SIZE_PX,
-                    fontWeight: MOBILE_BOTTOM_NAV_LABEL_TEXT_WEIGHT,
-                    lineHeight: `${MOBILE_BOTTOM_NAV_LABEL_LINE_HEIGHT_PX}px`,
-                    letterSpacing: "-0.01em",
+                    position: "absolute",
+                    top: MOBILE_BOTTOM_NAV_CONTENT_TOP_PX,
+                    left: 0,
+                    right: 0,
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: MOBILE_BOTTOM_NAV_ICON_LABEL_GAP_PX,
                   }}
                 >
-                  {item.label}
+                  <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+                    <Icon size={MOBILE_BOTTOM_NAV_ICON_SIZE_PX} />
+                  </span>
+                  <span
+                    style={{
+                      fontSize: MOBILE_BOTTOM_NAV_LABEL_TEXT_SIZE_PX,
+                      fontWeight: MOBILE_BOTTOM_NAV_LABEL_TEXT_WEIGHT,
+                      lineHeight: `${MOBILE_BOTTOM_NAV_LABEL_LINE_HEIGHT_PX}px`,
+                      letterSpacing: "-0.01em",
+                    }}
+                  >
+                    {item.label}
+                  </span>
                 </span>
               </>
             );

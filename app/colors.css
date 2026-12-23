@@ -1,7 +1,9 @@
 /* app/colors.css */
 
 :root {
+  color-scheme: light;
   --color-primary: #4A4759;
+  --color-header-text: var(--color-primary);
   --color-accent: #6A5A82;
   --color-cta-accent: #E4D4A1;
   --color-link: #4E67A1;
@@ -20,4 +22,32 @@
   --color-canvas: #F7F6F8;
   --color-border: var(--color-secondary-3);
   --color-surface: #FFFFFF;
+  --color-shadow: 31 27 42;
+}
+
+/* Dark theme — Magnus Eriksson palette */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-primary: #E2E2E2;
+  --color-header-text: #C4C4C4;
+  --color-accent: #ABABAB;
+  --color-cta-accent: #B9B9B9;
+  --color-link: #BFBFBF;
+
+  --color-secondary-1: #BBBBBB;
+  --color-secondary-2: #7A7A7A;
+  --color-secondary-3: #393939;
+
+  --color-muted: #AFAFAF;
+  --color-dark-muted: #CCCCCC;
+
+  --color-skill-pill: #333333;
+  --color-skill-pill-border: #484848;
+  --color-skill-card: #242424;
+
+  --color-canvas: #171717;
+  --color-border: var(--color-secondary-3);
+  --color-surface: #202020;
+  --color-shadow: 0 0 0;
 }

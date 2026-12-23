@@ -168,7 +168,7 @@
   flex-direction: column;
   overflow: hidden;
   background: var(--color-surface);
-  box-shadow: 0 -12px 32px rgb(31 27 42 / 12%);
+  box-shadow: 0 -12px 32px rgb(var(--color-shadow) / 12%);
 }
 
 .mobileHandleWrap {

@@ -21,7 +21,6 @@
 
 .aboutSection {
   padding-top: var(--mobile-about-section-padding-top);
-  padding-bottom: var(--mobile-about-section-padding-bottom);
 }
 
 .aboutLayout {
@@ -145,8 +144,6 @@
   flex-direction: column;
   justify-content: flex-start;
   gap: var(--mobile-section-heading-content-gap);
-  padding-top: var(--mobile-standard-section-padding-top);
-  padding-bottom: var(--mobile-standard-section-padding-bottom);
 }
 
 .achievementsGrid {
