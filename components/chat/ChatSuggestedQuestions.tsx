@@ -21,6 +21,8 @@ type ChatSuggestedQuestionsProps = {
   onSelect: (question: string) => void;
   fontSize: number;
   fontWeight: number;
+  questionPaddingX: number;
+  questionPaddingY: number;
 };
 
 export default function ChatSuggestedQuestions({
@@ -40,6 +42,8 @@ export default function ChatSuggestedQuestions({
   onSelect,
   fontSize,
   fontWeight,
+  questionPaddingX,
+  questionPaddingY,
 }: ChatSuggestedQuestionsProps) {
   return (
     <div
@@ -77,7 +81,11 @@ export default function ChatSuggestedQuestions({
             type="button"
             className={styles.suggestedQuestion}
             onClick={() => onSelect(question)}
-            style={{ fontSize, fontWeight }}
+            style={{
+              fontSize,
+              fontWeight,
+              padding: `${questionPaddingY}px ${questionPaddingX}px`,
+            }}
           >
             {question}
           </button>

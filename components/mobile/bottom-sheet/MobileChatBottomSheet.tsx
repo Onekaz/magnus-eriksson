@@ -10,7 +10,6 @@ import {
 } from "react";
 import ChatComposer from "@/components/chat/ChatComposer";
 import ChatSuggestedQuestions from "@/components/chat/ChatSuggestedQuestions";
-import { Close } from "@/components/icons";
 import styles from "@/components/chat/chat.module.css";
 import type { ChatExchange } from "@/lib/chatbot/types";
 import * as mobileConfig from "@/lib/config/mobile";
@@ -241,18 +240,6 @@ export default function MobileChatBottomSheet({
                 {content.chat.heading}
               </h2>
 
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label={content.chat.closeButtonAriaLabel}
-                className={styles.closeButton}
-                style={{
-                  width: mobileConfig.MOBILE_CHAT_CLOSE_BUTTON_SIZE_PX,
-                  height: mobileConfig.MOBILE_CHAT_CLOSE_BUTTON_SIZE_PX,
-                }}
-              >
-                <Close size={mobileConfig.MOBILE_CHAT_CLOSE_ICON_SIZE_PX} />
-              </button>
             </div>
 
             <p
@@ -294,6 +281,8 @@ export default function MobileChatBottomSheet({
               onSelect={onSuggestedQuestion}
               fontSize={mobileConfig.MOBILE_SMALL_TEXT_SIZE_PX}
               fontWeight={mobileConfig.MOBILE_SMALL_TEXT_WEIGHT}
+              questionPaddingX={mobileConfig.MOBILE_CHAT_EXAMPLE_QUESTION_PADDING_X_PX}
+              questionPaddingY={mobileConfig.MOBILE_CHAT_EXAMPLE_QUESTION_PADDING_Y_PX}
             />
             {messages.length > 0 ? (
               <div

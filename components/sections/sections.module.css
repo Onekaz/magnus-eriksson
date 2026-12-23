@@ -320,7 +320,7 @@
 .mobileResumeEntry {
   display: flex;
   flex-direction: column;
-  gap: var(--mobile-gap-12);
+  gap: var(--mobile-resume-header-body-gap);
 }
 
 .mobileResumeTimelineGroup {
@@ -751,7 +751,7 @@
   .desktopResumeList {
     display: flex;
     flex-direction: column;
-    gap: var(--desktop-gap-28);
+    gap: var(--desktop-resume-entries-gap);
     padding-left: var(--desktop-resume-list-padding-left);
   }
 
@@ -764,13 +764,13 @@
   .desktopResumeEntry {
     display: flex;
     flex-direction: column;
-    gap: var(--desktop-gap-12);
+    gap: var(--desktop-resume-header-body-gap);
   }
 
   .desktopResumeTimelineGroup {
     display: flex;
     flex-direction: column;
-    gap: var(--desktop-gap-28);
+    gap: var(--desktop-resume-entries-gap);
   }
 
   .desktopResumeTimelineLine {

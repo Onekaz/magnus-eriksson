@@ -13,6 +13,9 @@ import {
   DESKTOP_CHAT_PANEL_MAX_HEIGHT_PX,
   DESKTOP_CHAT_PANEL_WIDTH_PX,
   DESKTOP_CHAT_TEXT_SIZE_PX,
+  DESKTOP_CHAT_EXAMPLE_QUESTION_TEXT_SIZE_PX,
+  DESKTOP_CHAT_EXAMPLE_QUESTION_PADDING_X_PX,
+  DESKTOP_CHAT_EXAMPLE_QUESTION_PADDING_Y_PX,
   DESKTOP_CHAT_TRIGGER_BOTTOM_PX,
   DESKTOP_CHAT_TRIGGER_ICON_SIZE_PX,
   DESKTOP_CHAT_TRIGGER_PADDING_X_PX,
@@ -207,8 +210,10 @@ export default function DesktopChat({
               refreshAnimationKey={refreshAnimationKey}
               onRefresh={onRefreshQuestions}
               onSelect={onSuggestedQuestion}
-              fontSize={DESKTOP_SMALL_TEXT_SIZE_PX}
+              fontSize={DESKTOP_CHAT_EXAMPLE_QUESTION_TEXT_SIZE_PX}
               fontWeight={DESKTOP_SMALL_TEXT_WEIGHT}
+              questionPaddingX={DESKTOP_CHAT_EXAMPLE_QUESTION_PADDING_X_PX}
+              questionPaddingY={DESKTOP_CHAT_EXAMPLE_QUESTION_PADDING_Y_PX}
             />
             {messages.length > 0 ? (
               <div

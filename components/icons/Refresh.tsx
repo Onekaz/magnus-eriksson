@@ -48,36 +48,18 @@ export default function Refresh({
       `}</style>
 
       <g key={animationKey} className={animationClassName}>
-        {/* Upper arc */}
+        {/* Circular arc */}
         <path
-          d="M4 12a8 8 0 0 1 13.66-5.66"
+          d="M20 12A8 8 0 1 1 12 4H18"
           stroke="currentColor"
           strokeWidth="1.8"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
 
-        {/* Arrow head (top right) */}
+        {/* Arrow head */}
         <polyline
-          points="18 3 18 7 14 7"
-          stroke="currentColor"
-          strokeWidth="1.7"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-
-        {/* Lower arc */}
-        <path
-          d="M20 12a8 8 0 0 1-13.66 5.66"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-
-        {/* Arrow head (bottom left) */}
-        <polyline
-          points="6 21 6 17 10 17"
+          points="15 1 18 4 15 7"
           stroke="currentColor"
           strokeWidth="1.7"
           strokeLinecap="round"
